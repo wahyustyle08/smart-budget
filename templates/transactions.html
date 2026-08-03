@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Daftar Transaksi</h2>
+
+<a href="/add" class="btn btn-success mb-3">
+    Tambah Transaksi
+</a>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Tanggal</th>
+            <th>Tipe</th>
+            <th>Kategori</th>
+            <th>Nominal</th>
+            <th>Keterangan</th>
+            <th>Aksi</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for t in transactions %}
+
+        <tr>
+
+            <td>{{ t.date }}</td>
+
+            <td>
+
+                {% if t.type == 'income' %}
+                <span class="badge bg-success">
+                    Pemasukan
+                </span>
+                {% else %}
+                <span class="badge bg-danger">
+                    Pengeluaran
+                </span>
+                {% endif %}
+
+            </td>
+
+            <td>{{ t.category }}</td>
+
+            <td>{{ t.amount|rupiah }}</td>
+
+            <td>{{ t.description }}</td>
+
+            <td>
+
+                <a href="/delete/{{ t.id }}" class="btn btn-danger btn-sm"
+                    onclick="return confirm('Yakin ingin menghapus transaksi ini?')">
+
+                    Hapus
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

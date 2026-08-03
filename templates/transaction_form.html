@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Tambah Transaksi</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Tanggal</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Tipe</label>
+
+        <select name="type" class="form-control">
+
+            <option value="income">
+                Pemasukan
+            </option>
+
+            <option value="expense">
+                Pengeluaran
+            </option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Kategori</label>
+
+        <input type="text" name="category" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Nominal</label>
+
+        <input type="number" name="amount" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Deskripsi</label>
+
+        <textarea name="description" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Simpan
+    </button>
+
+</form>
+
+{% endblock %}

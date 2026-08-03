@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card border-success shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Pemasukan</h5>
+                <h3 class="text-success">
+                    {{ income|rupiah }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Pengeluaran</h5>
+                <h3 class="text-danger">
+                    {{ expense|rupiah }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card border-primary shadow-sm">
+            <div class="card-body text-center">
+                <h5>Saldo</h5>
+                <h3 class="text-primary">
+                    {{ balance|rupiah }}
+                </h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a href="/transactions" class="btn btn-primary">
+        Kelola Transaksi
+    </a>
+
+    <a href="/add" class="btn btn-success">
+        Tambah Transaksi
+    </a>
+</div>
+
+<hr>
+
+<h4>5 Transaksi Terakhir</h4>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Tanggal</th>
+            <th>Tipe</th>
+            <th>Kategori</th>
+            <th>Nominal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for t in recent_transactions %}
+
+        <tr>
+
+            <td>{{ t.date }}</td>
+
+            <td>
+
+                {% if t.type == 'income' %}
+                <span class="badge bg-success">
+                    Pemasukan
+                </span>
+                {% else %}
+                <span class="badge bg-danger">
+                    Pengeluaran
+                </span>
+                {% endif %}
+
+            </td>
+
+            <td>{{ t.category }}</td>
+
+            <td>{{ t.amount|rupiah }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
